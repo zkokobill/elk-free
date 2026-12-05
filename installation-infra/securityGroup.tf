@@ -10,7 +10,7 @@ resource "aws_security_group" "elasticsearch-sg" {
 resource "aws_vpc_security_group_ingress_rule" "sshfrommyip" {
   security_group_id = aws_security_group.elasticsearch-sg.id
 
-  cidr_ipv4   = "81.65.146.4/32"
+  cidr_ipv4   = var.my_ip
   from_port   = 22
   to_port     = 22
   ip_protocol = "tcp"
@@ -67,7 +67,7 @@ resource "aws_security_group" "logstash-sg" {
 
 resource "aws_vpc_security_group_ingress_rule" "logstash_ssh_from_my_ip" {
   security_group_id = aws_security_group.logstash-sg.id
-  cidr_ipv4         = "81.65.146.4/32"
+  cidr_ipv4         = var.my_ip
   from_port         = 22
   to_port           = 22
   ip_protocol       = "tcp"

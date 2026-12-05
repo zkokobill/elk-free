@@ -15,7 +15,7 @@ variable "amiID" {
 }
 
 variable "my_ip" {
-  default = "81.65.146.4/32"
+  default = "81.65.145.38/32"
 }
 
 variable "kafka_count" {
