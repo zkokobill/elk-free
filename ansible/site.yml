@@ -8,4 +8,10 @@
   hosts: logstash
   become: true
   roles:
-    - logstash    
+    - logstash
+
+- name: Installation de Kibana
+  hosts: kibana
+  become: true
+  roles:
+    - kibana 

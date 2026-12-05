@@ -7,7 +7,11 @@ all:
     logstash:
       hosts:
         logstash01:
-          ansible_host: 34.201.91.23
+          ansible_host: 54.147.129.159
+    kibana:
+      hosts:
+        kibana01:
+          ansible_host: 34.202.229.129
     # kafka:
     #   hosts:
     #     kafka01:
