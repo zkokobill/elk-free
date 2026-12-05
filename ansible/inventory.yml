@@ -12,6 +12,10 @@ all:
       hosts:
         kibana01:
           ansible_host: 34.202.229.129
+    elasticsearch:
+      hosts:
+        elasticsearch01:
+          ansible_host: 54.160.49.84
     # kafka:
     #   hosts:
     #     kafka01:
