@@ -25,6 +25,12 @@ ansible kibana -m command -a "dpkg -l kibana"
 ### CREATION DU ROLE elasticsearch
 ansible-galaxy role init roles/elasticsearch
 
+### CREATION DU ROLE KAFKA
+ansible-galaxy role init roles/kafka
+
+### VERIFICATION DE L'INSTALLATION DE KAFKA
+ansible kibana -m command -a "dpkg -l kibana"
+
 ### LANCEMENT DU SCRIPT ANSIBLE
 Vous devez être dans le dossier ansible pour lancer la commande directement
 ansible-playbook site.yml

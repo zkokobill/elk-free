@@ -16,11 +16,7 @@ all:
       hosts:
         elasticsearch01:
           ansible_host: 54.160.49.84
-    # kafka:
-    #   hosts:
-    #     kafka01:
-    #       ansible_host: <IP_PUBLIQUE_KAFKA>
-    # elasticsearch:
-    #   hosts:
-    #     es01:
-    #       ansible_host: <IP_PUBLIQUE_ES>
+    kafka:
+      hosts:
+        kafka01:
+          ansible_host: 98.93.197.132

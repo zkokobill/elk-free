@@ -20,4 +20,10 @@
   hosts: elasticsearch
   become: true
   roles:
-    - elasticsearch 
+    - elasticsearch
+
+- name: Installation de Kafka
+  hosts: kafka
+  become: true
+  roles:
+    - kafka 
