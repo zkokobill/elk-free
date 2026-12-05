@@ -3,3 +3,9 @@
   become: true
   roles:
     - filebeat
+
+- name: Installation de Logstash
+  hosts: logstash
+  become: true
+  roles:
+    - logstash    

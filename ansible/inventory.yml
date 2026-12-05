@@ -4,6 +4,10 @@ all:
       hosts:
         filebeat01:
           ansible_host: 54.83.65.187
+    logstash:
+      hosts:
+        logstash01:
+          ansible_host: 34.201.91.23
     # kafka:
     #   hosts:
     #     kafka01:

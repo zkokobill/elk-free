@@ -1,0 +1,14 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/logstash
+
+- name: Installer logstash depuis le paquet .deb d'Elastic
+  ansible.builtin.apt:
+    deb: "{{ logstash_deb_url }}"
+
+# DEMARRAGE ET ACTIVATION DE logstash SUR LA MACHINE
+- name: Démarrer et activer logstash
+  ansible.builtin.systemd_service:
+    name: logstash
+    state: started
+    enabled: true
