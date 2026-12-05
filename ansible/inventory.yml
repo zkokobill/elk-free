@@ -1,0 +1,22 @@
+all:
+  children:
+    filebeat:
+      hosts:
+        filebeat01:
+          ansible_host: 54.83.65.187
+    logstash:
+      hosts:
+        logstash01:
+          ansible_host: 54.147.129.159
+    kibana:
+      hosts:
+        kibana01:
+          ansible_host: 34.202.229.129
+    elasticsearch:
+      hosts:
+        elasticsearch01:
+          ansible_host: 54.160.49.84
+    kafka:
+      hosts:
+        kafka01:
+          ansible_host: 98.93.197.132

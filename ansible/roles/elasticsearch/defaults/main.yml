@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/elasticsearch
+# Architecture du paquet (amd64 pour les EC2 Intel/AMD, arm64 pour les EC2 Graviton)
+elasticsearch_arch: amd64
+
+# URL de téléchargement du paquet .deb, construite à partir des variables
+elasticsearch_deb_url: "https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-{{ elastic_version }}-{{ elasticsearch_arch }}.deb"

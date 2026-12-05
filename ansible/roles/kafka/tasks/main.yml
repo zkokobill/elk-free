@@ -1,0 +1,99 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/kafka
+
+# 1. JAVA (+ acl, nécessaire pour become_user vers l'utilisateur kafka)
+- name: Installer Java et acl
+  ansible.builtin.apt:
+    name:
+      - openjdk-17-jre-headless
+      - acl
+    state: present
+    update_cache: true
+
+# 2. UTILISATEUR SYSTÈME
+- name: Créer le groupe kafka
+  ansible.builtin.group:
+    name: "{{ kafka_group }}"
+    system: true
+
+- name: Créer l'utilisateur kafka (sans shell de connexion)
+  ansible.builtin.user:
+    name: "{{ kafka_user }}"
+    group: "{{ kafka_group }}"
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+
+# 3. TÉLÉCHARGEMENT ET DÉCOMPRESSION
+- name: Télécharger et décompresser Kafka dans /opt
+  ansible.builtin.unarchive:
+    src: "{{ kafka_download_url }}"
+    dest: /opt
+    remote_src: true
+    owner: "{{ kafka_user }}"
+    group: "{{ kafka_group }}"
+    creates: "{{ kafka_install_dir }}"
+
+# 4. LIEN SYMBOLIQUE /opt/kafka
+- name: Créer le lien /opt/kafka vers la version installée
+  ansible.builtin.file:
+    src: "{{ kafka_install_dir }}"
+    dest: "{{ kafka_home }}"
+    state: link
+    owner: "{{ kafka_user }}"
+    group: "{{ kafka_group }}"
+
+# 5. DOSSIER DE DONNÉES
+- name: Créer le dossier de données Kafka
+  ansible.builtin.file:
+    path: "{{ kafka_data_dir }}"
+    state: directory
+    owner: "{{ kafka_user }}"
+    group: "{{ kafka_group }}"
+    mode: "0750"
+
+- name: Indiquer le dossier de données dans la configuration KRaft
+  ansible.builtin.lineinfile:
+    path: "{{ kafka_home }}/config/kraft/server.properties"
+    regexp: '^log\.dirs='
+    line: "log.dirs={{ kafka_data_dir }}"
+  notify: Redémarrer Kafka
+
+# 6. FORMATAGE DU STOCKAGE KRAFT (une seule fois)
+- name: Vérifier si le stockage KRaft est déjà formaté
+  ansible.builtin.stat:
+    path: "{{ kafka_data_dir }}/meta.properties"
+  register: kafka_meta
+
+- name: Générer un identifiant de cluster
+  ansible.builtin.command: "{{ kafka_home }}/bin/kafka-storage.sh random-uuid"
+  register: kafka_cluster_id
+  changed_when: false
+  when: not kafka_meta.stat.exists
+
+- name: Formater le stockage KRaft
+  ansible.builtin.command: >
+    {{ kafka_home }}/bin/kafka-storage.sh format
+    -t {{ kafka_cluster_id.stdout }}
+    -c {{ kafka_home }}/config/kraft/server.properties
+  become_user: "{{ kafka_user }}"
+  when: not kafka_meta.stat.exists
+
+# 7. SERVICE SYSTEMD
+- name: Créer le service systemd de Kafka
+  ansible.builtin.template:
+    src: kafka.service.j2
+    dest: /etc/systemd/system/kafka.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Redémarrer Kafka
+
+# 8. DÉMARRAGE
+- name: Démarrer et activer Kafka
+  ansible.builtin.systemd_service:
+    name: kafka
+    state: started
+    enabled: true
+    daemon_reload: true

@@ -1,0 +1,9 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/kafka
+
+- name: Redémarrer Kafka
+  ansible.builtin.systemd_service:
+    name: kafka
+    state: restarted
+    daemon_reload: true

@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/logstash
+logstash_arch: amd64
+
+# URL de téléchargement du paquet .deb, construite à partir des variables
+logstash_deb_url: "https://artifacts.elastic.co/downloads/logstash/logstash-{{ elastic_version }}-{{ logstash_arch }}.deb"

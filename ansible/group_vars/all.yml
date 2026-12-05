@@ -1,0 +1,10 @@
+---
+# Utilisateur des AMI Ubuntu sur AWS
+ansible_user: ubuntu
+
+# Version à utiliser pour les produits de la stack ELK
+elastic_version: "7.17.4"
+kibana_version : "7.17.4"
+logstash_version: "7.17.4"
+filebeat_version: "7.17.4"
+kafka_version : "3.8.1"

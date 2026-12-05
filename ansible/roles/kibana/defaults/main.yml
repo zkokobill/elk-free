@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/kibana
+kibana_arch: amd64
+
+# URL de téléchargement du paquet .deb, construite à partir des variables
+kibana_deb_url: "https://artifacts.elastic.co/downloads/kibana/kibana-{{ kibana_version }}-{{ kibana_arch }}.deb"

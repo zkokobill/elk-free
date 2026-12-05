@@ -1,0 +1,15 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/kibana
+
+- name: Installer Kibana depuis le paquet .deb d'Elastic
+  ansible.builtin.apt:
+    deb: "{{ kibana_deb_url }}"
+
+# DEMARRAGE ET ACTIVATION DE KIBANA SUR LA MACHINE
+- name: Démarrer et activer Kibana
+  ansible.builtin.systemd_service:
+    name: kibana
+    state: started
+    enabled: true
+    daemon_reload: true
