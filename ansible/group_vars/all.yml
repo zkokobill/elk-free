@@ -1,0 +1,6 @@
+---
+# Utilisateur des AMI Ubuntu sur AWS
+ansible_user: ubuntu
+
+# Version à utiliser pour les produits de la stack ELK
+elastic_version: "7.17.4"

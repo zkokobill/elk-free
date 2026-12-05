@@ -1,0 +1,5 @@
+- name: Installation de Filebeat
+  hosts: filebeat
+  become: true
+  roles:
+    - filebeat

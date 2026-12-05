@@ -1,0 +1,9 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/filebeat
+
+# Architecture du paquet (amd64 pour les EC2 Intel/AMD, arm64 pour les EC2 Graviton)
+filebeat_arch: amd64
+
+# URL de téléchargement du paquet .deb, construite à partir des variables
+filebeat_deb_url: "https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-{{ elastic_version }}-{{ filebeat_arch }}.deb"
