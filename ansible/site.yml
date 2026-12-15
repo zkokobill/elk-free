@@ -1,0 +1,29 @@
+- name: Installation de Filebeat
+  hosts: filebeat
+  become: true
+  roles:
+    - filebeat
+
+- name: Installation de Logstash
+  hosts: logstash
+  become: true
+  roles:
+    - logstash
+
+- name: Installation de Kibana
+  hosts: kibana
+  become: true
+  roles:
+    - kibana 
+
+- name: Installation de elasticsearch
+  hosts: elasticsearch
+  become: true
+  roles:
+    - elasticsearch
+
+- name: Installation de Kafka
+  hosts: kafka
+  become: true
+  roles:
+    - kafka 
