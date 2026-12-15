@@ -12,3 +12,39 @@
     name: logstash
     state: started
     enabled: true
+
+# DONNEES DE TEST
+- name: Créer le dossier des fichiers de paiements à lire
+  ansible.builtin.file:
+    path: "{{ logstash_input_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Copier les fichiers JSON de paiements
+  ansible.builtin.copy:
+    src: files/
+    dest: "{{ logstash_input_dir }}/"
+    owner: root
+    group: root
+    mode: "0644"
+
+# SORTIE DE TEST
+- name: Créer le dossier de sortie de Logstash
+  ansible.builtin.file:
+    path: "{{ logstash_output_dir }}"
+    state: directory
+    owner: logstash
+    group: logstash
+    mode: "0755"
+
+# PIPELINE
+- name: Déployer le pipeline des paiements
+  ansible.builtin.template:
+    src: paiements.conf.j2
+    dest: /etc/logstash/conf.d/paiements.conf
+    owner: root
+    group: logstash
+    mode: "0640"
+  notify: Redemarrer Logstash 

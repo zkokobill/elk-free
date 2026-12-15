@@ -1,3 +1,10 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # vars file for roles/logstash
+
+# vars file for roles/logstash
+
+logstash_input_dir: /home/log/paiements
+logstash_output_dir: /var/log/logstash-results
+# Mémorise jusqu'où Logstash a lu chaque fichier (équivalent du registre Filebeat)
+logstash_sincedb: /var/lib/logstash/sincedb_paiements

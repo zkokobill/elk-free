@@ -1,0 +1,26 @@
+# {{ ansible_managed }}
+
+input {
+  file {
+    path => "{{ logstash_input_dir }}/*.json"
+    mode => "tail"                      # suit les fichiers en continu (nouvelles lignes, nouveaux fichiers)
+    start_position => "beginning"       # lit les fichier   s existants depuis le début
+    sincedb_path => "{{ logstash_sincedb }}"
+    codec => json                       # une ligne = un événement JSON
+  }
+}
+
+filter {
+  # Trace de la source, utile pour le débogage
+  mutate {
+    add_field => { "pipeline" => "paiements-fichier" }
+  }
+  # Les transformations métier viendront ici
+}
+
+output {
+  file {
+    path => "{{ logstash_output_dir }}/paiements-%{+YYYY.MM.dd}.json"
+    codec => json_lines
+  }
+}

@@ -7,7 +7,7 @@ all:
     logstash:
       hosts:
         logstash01:
-          ansible_host: 54.147.129.159
+          ansible_host: 54.196.133.123
     kibana:
       hosts:
         kibana01:
