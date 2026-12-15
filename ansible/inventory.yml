@@ -3,7 +3,7 @@ all:
     filebeat:
       hosts:
         filebeat01:
-          ansible_host: 54.83.65.187
+          ansible_host: 98.81.115.186
     logstash:
       hosts:
         logstash01:

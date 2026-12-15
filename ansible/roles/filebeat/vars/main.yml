@@ -1,3 +1,20 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # vars file for roles/filebeat
+
+# Utilisateur qui exécute Filebeat
+filebeat_user: ubuntu
+filebeat_group: ubuntu
+
+### FICHIERS LUS PAR FILEBEAT
+filebeat_logs_dir : /home/{{ansible_user}}/Documents/logs
+filebeat_paths : 
+  - "{{ filebeat_logs_dir }}/*.json"
+
+### FICHIERS DE SORTIE TEMPORAIRE DE LA LECTURE PAR FILEBEAT
+filebeat_output : file
+filebeat_output_path : /home/{{ansible_user}}/Documents/
+
+### SORTIE TEMPORAIRE LOGSTASH
+
+### SORTIE KAFKA
