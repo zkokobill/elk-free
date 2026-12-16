@@ -8,7 +8,7 @@ all:
     logstash:
       hosts:
         logstash01:
-          ansible_host: 3.94.182.173
+          ansible_host: 34.203.241.37
           private_ip: 172.31.21.220
     kibana:
       hosts:
