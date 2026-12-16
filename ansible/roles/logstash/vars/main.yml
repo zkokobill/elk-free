@@ -12,5 +12,8 @@ logstash_output_dir: /var/log/logstash-results
 logstash_sincedb: /var/lib/logstash/sincedb_paiements
 
 logstash_pipeline_dir: /etc/logstash/pipelines/paiements-fichier
-
+  
 logstash_pipelines_yml : /etc/logstash/pipelines.yml
+
+logstash_beats_port: 5044
+logstash_beats_pipeline_dir: /etc/logstash/pipelines/paiements-beats

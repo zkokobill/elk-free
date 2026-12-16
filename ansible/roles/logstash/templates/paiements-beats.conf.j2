@@ -1,0 +1,20 @@
+input {
+  beats {
+    id   => "entree_filebeat"
+    port => {{ logstash_beats_port }}
+  }
+}
+
+filter {
+  mutate {
+    add_field    => { "pipeline" => "paiements-beats" }
+    #remove_field => [ "agent", "ecs", "input", "log", "@version" ]
+  }
+}
+
+output {
+  file {
+    path  => "{{ logstash_output_dir }}/beats-%{+YYYY.MM.dd}.json"
+    codec => json_lines
+  }
+}

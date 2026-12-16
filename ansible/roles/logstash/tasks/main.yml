@@ -57,6 +57,23 @@
     mode: "0640"
   notify: Redemarrer Logstash
 
+- name: Créer le dossier du pipeline Beats
+  ansible.builtin.file:
+    path: "{{ logstash_beats_pipeline_dir }}"
+    state: directory
+    owner: root
+    group: logstash
+    mode: "0750"
+
+- name: Déployer le pipeline Beats
+  ansible.builtin.template:
+    src: paiements-beats.conf.j2
+    dest: "{{ logstash_beats_pipeline_dir }}/paiements.conf"
+    owner: root
+    group: logstash
+    mode: "0640"
+  notify: Redemarrer Logstash
+
 - name: Déclarer les pipelines dans pipelines.yml
   ansible.builtin.template:
     src: pipelines.yml.j2
