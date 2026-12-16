@@ -25,6 +25,12 @@ output.kafka:
     pretty: false
   required_acks: 1
   compression: gzip
+{% elif filebeat_output == 'logstash' %}
+output.logstash:
+  hosts: {{ logstash_hosts | to_json }}
+  loadbalance: true
+  bulk_max_size: 2048
+  timeout: 30s
 {% else %}
 output.file:
   path: "{{ filebeat_output_path }}"

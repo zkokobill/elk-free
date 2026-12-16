@@ -39,12 +39,29 @@
     group: logstash
     mode: "0755"
 
+- name: Créer le dossier du pipeline des paiements
+  ansible.builtin.file:
+    path: "{{ logstash_pipeline_dir }}"
+    state: directory
+    owner: root
+    group: logstash
+    mode: "0750"
+
 # PIPELINE
 - name: Déployer le pipeline des paiements
   ansible.builtin.template:
     src: paiements.conf.j2
-    dest: /etc/logstash/conf.d/paiements.conf
+    dest: "{{ logstash_pipeline_dir }}/paiements.conf"
     owner: root
     group: logstash
     mode: "0640"
-  notify: Redemarrer Logstash 
+  notify: Redemarrer Logstash
+
+- name: Déclarer les pipelines dans pipelines.yml
+  ansible.builtin.template:
+    src: pipelines.yml.j2
+    dest: "{{ logstash_pipelines_yml }}"
+    owner: root
+    group: logstash
+    mode: "0640"
+  notify: Redemarrer Logstash

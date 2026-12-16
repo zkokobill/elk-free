@@ -16,5 +16,7 @@ filebeat_output : file
 filebeat_output_path : /home/{{ansible_user}}/Documents/
 
 ### SORTIE TEMPORAIRE LOGSTASH
+logstash_hosts:
+  - "{{ hostvars[groups['logstash'][0]]['private_ip'] }}:5044"
 
 ### SORTIE KAFKA
