@@ -1,0 +1,23 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/elasticsearch
+
+# PRÉREQUIS SYSTÈME : Elasticsearch exige vm.max_map_count >= 262144
+- name: Régler vm.max_map_count pour Elasticsearch
+  ansible.posix.sysctl:          # module qui gère les paramètres du noyau (sysctl)
+    name: vm.max_map_count       # le paramètre à modifier
+    value: "262144"              # la nouvelle valeur
+    state: present               # le paramètre doit être présent avec cette valeur
+    reload: true                 # l'appliquer immédiatement, sans redémarrer la machine
+
+- name: Installer Elasticsearch depuis le paquet .deb d'Elastic
+  ansible.builtin.apt:
+    deb: "{{ elasticsearch_deb_url }}"
+
+# DEMARRAGE ET ACTIVATION D'ELASTICSEARCH SUR LA MACHINE
+- name: Démarrer et activer Elasticsearch
+  ansible.builtin.systemd_service:
+    name: elasticsearch
+    state: started
+    enabled: true
+    daemon_reload: true

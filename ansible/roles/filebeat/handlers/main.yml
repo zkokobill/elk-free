@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/filebeat
+
+- name: Redemarrer Filebeat
+  ansible.builtin.systemd_service:
+    name: filebeat
+    state: restarted
