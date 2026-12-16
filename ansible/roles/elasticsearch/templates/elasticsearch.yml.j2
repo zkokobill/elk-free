@@ -1,0 +1,28 @@
+# {{ ansible_managed }}
+
+#NOM DU CLUSTER
+cluster.name: {{ es_cluster_name }}
+
+# NOM DU NOEUD 
+node.name: {{ inventory_hostname }}
+
+### fichiers logs et de stockage
+path.data: {{ es_data_dir }}
+path.logs: {{ es_log_dir }}
+
+# Écoute sur l'IP privée de la machine
+network.host: {{ ansible_facts['default_ipv4']['address'] }}
+http.port: {{ es_http_port }}
+
+{% if groups['elasticsearch'] | length == 1 %}
+# Lab : un seul nœud
+discovery.type: single-node
+{% else %}
+# Cluster multi-nœuds
+discovery.seed_hosts: {{ groups['elasticsearch'] | map('extract', hostvars, 'private_ip') | list | to_json }}
+cluster.initial_master_nodes: {{ groups['elasticsearch'] | to_json }}
+{% endif %}
+
+# ---------- Sécurité (v7) ----------
+# Authentification activée : utilisateur + mot de passe obligatoires
+xpack.security.enabled: true

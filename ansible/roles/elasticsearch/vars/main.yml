@@ -1,3 +1,18 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # vars file for roles/elasticsearch
+
+#NOM DU CLUSTER
+es_cluster_name: elk-lab
+
+# PORT DECOUTE D'ELASTICSEARCH
+es_http_port: 9200
+
+# DOSSIER DE STOCKAGE DES DATAS ELASTICSEARCH
+es_data_dir: /var/lib/elasticsearch
+
+# DOSSIER D'ECRITURE DES LOGS
+es_log_dir: /var/log/elasticsearch
+
+# Heap JVM = moitié de la RAM, plafonnée à 31 Go
+es_heap_mb: "{{ [ (ansible_facts['memtotal_mb'] / 2) | int, 31744 ] | min }}"
