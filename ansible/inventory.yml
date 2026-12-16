@@ -13,11 +13,13 @@ all:
     kibana:
       hosts:
         kibana01:
-          ansible_host: 34.202.229.129
+          ansible_host: 54.234.205.97
+          private_ip: 172.31.16.225
     elasticsearch:
       hosts:
         elasticsearch01:
-          ansible_host: 54.160.49.84
+          ansible_host: 100.59.186.29
+          private_ip: 172.31.19.91
     kafka:
       hosts:
         kafka01:
