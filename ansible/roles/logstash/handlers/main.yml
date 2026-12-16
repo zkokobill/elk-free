@@ -1,3 +1,8 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # handlers file for roles/logstash
+
+- name: Redemarrer Logstash
+  ansible.builtin.systemd_service:
+    name: logstash
+    state: restarted

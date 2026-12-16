@@ -1,0 +1,12 @@
+# {{ ansible_managed }}
+# Un pipeline par flux : ils sont isolés les uns des autres.
+
+- pipeline.id: paiements-fichier
+  path.config: "{{ logstash_pipeline_dir }}/*.conf"
+  pipeline.workers: 1          # 1 worker = ordre de lecture conservé (utile pour tes tests)
+  queue.type: memory
+
+- pipeline.id: paiements-beats
+  path.config: "{{ logstash_beats_pipeline_dir }}/*.conf"
+  pipeline.workers: 1          # 1 worker = ordre de lecture conservé (utile pour tes tests)
+  queue.type: memory

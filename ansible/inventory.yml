@@ -3,11 +3,13 @@ all:
     filebeat:
       hosts:
         filebeat01:
-          ansible_host: 98.81.115.186
+          ansible_host: 52.91.54.41
+          private_ip: 172.31.20.250
     logstash:
       hosts:
         logstash01:
-          ansible_host: 54.147.129.159
+          ansible_host: 34.203.241.37
+          private_ip: 172.31.21.220
     kibana:
       hosts:
         kibana01:
