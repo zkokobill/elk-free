@@ -73,6 +73,16 @@ resource "aws_vpc_security_group_ingress_rule" "logstash_ssh_from_my_ip" {
   ip_protocol       = "tcp"
 }
 
+#### LOGSTASH ACCEPTE LES ENTREES VENANT DE FILEBEAT SUR LE PORT 5044
+# Logstash accepte le port 5044 (Beats) depuis Filebeat
+resource "aws_vpc_security_group_ingress_rule" "logstash_beats_from_filebeat" {
+  security_group_id            = aws_security_group.logstash-sg.id
+  referenced_security_group_id = aws_security_group.filebeat-sg.id
+  from_port                    = 5044
+  to_port                      = 5044
+  ip_protocol                  = "tcp"
+}
+
 resource "aws_vpc_security_group_egress_rule" "logstash_all_outbound_ipv4" {
   security_group_id = aws_security_group.logstash-sg.id
   cidr_ipv4         = "0.0.0.0/0"
