@@ -1,3 +1,19 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # vars file for roles/kibana
+
+#kibana_deb_url: "https://artifacts.elastic.co/downloads/kibana/kibana-{{ elastic_version }}-amd64.deb"
+kibana_port: 5601
+
+# Elasticsearch à joindre (IP privée du 1er nœud du groupe elasticsearch)
+kibana_es_url: "http://{{ hostvars[groups['elasticsearch'][0]]['private_ip'] }}:9200"
+
+# Compte technique de Kibana (temporaire en clair → Ansible Vault ensuite)
+kibana_es_user: kibana_system
+kibana_es_password: "1KI6Deck9cJXOLqXH9BL"
+
+### cheminb destination kibana.yml
+kibana_yml_dir : /etc/kibana/kibana.yml
+
+#### CHEMIN DES LOGS
+kibana_logs : /var/log/kibana

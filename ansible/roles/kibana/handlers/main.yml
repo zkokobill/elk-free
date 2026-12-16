@@ -1,3 +1,8 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # handlers file for roles/kibana
+
+- name: Redemarrer Kibana
+  ansible.builtin.systemd_service:
+    name: kibana
+    state: restarted
